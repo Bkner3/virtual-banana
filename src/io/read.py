@@ -1,5 +1,4 @@
-
-def read_binary(file, show_binary=False):
+def read_binary(file, show_hex=False):
     with open(file, "rb") as f:
         data = f.read()
 
@@ -8,11 +7,12 @@ def read_binary(file, show_binary=False):
     if not data.startswith(HEADER):
         raise ValueError("Not a Virtual Banana file")
 
-    if show_binary:
-        for i in range(0, len(data), 15):
-            chunk = data[i:i + 15]
-            text = chunk.decode("utf-8", errors="replace")
-            print(text)
+    # Remove o header
+    data = data[len(HEADER):]
+
+    if show_hex:
+        for i in range(0, len(data), 16):
+            chunk = data[i:i + 16]
+            print(chunk.hex(" "))
 
     return data
-

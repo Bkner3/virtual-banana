@@ -1,4 +1,4 @@
-instruction_set = {
+INSTRUCTION_SET= {
     0x00: "NOP",
     0x01: "HALT",
     0x02: "MOV",
